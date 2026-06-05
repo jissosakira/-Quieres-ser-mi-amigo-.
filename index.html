@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>¿Cómo ser mi amigo? - Guía Oficial de Vante</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Poppins:wght@300;400;600;700&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #08080c;
+            color: #e2e8f0;
+            overflow-x: hidden;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .magazine-container {
+            max-width: 900px;
+            width: 100%;
+            background: linear-gradient(135deg, #120202 0%, #08080c 100%);
+            border: 3px solid #8b0000;
+            box-shadow: 0 0 40px rgba(139, 0, 0, 0.4);
+            border-radius: 12px;
+            padding: 40px;
+            position: relative;
+        }
+
+        /* Border accent corners */
+        .magazine-container::before, .magazine-container::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border: 4px solid #ff2d4a;
+            z-index: 2;
+        }
+        .magazine-container::before { top: -3px; left: -3px; border-right: none; border-bottom: none; border-top-left-radius: 12px; }
+        .magazine-container::after { bottom: -3px; right: -3px; border-left: none; border-top: none; border-bottom-right-radius: 12px; }
+
+        header {
+            text-align: center;
+            border-bottom: 2px dashed #8b0000;
+            padding-bottom: 30px;
+            margin-bottom: 40px;
+        }
+
+        .main-title {
+            font-family: 'Cinzel', serif;
+            font-size: 3.5rem;
+            color: #ff2d4a;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 0 15px rgba(255, 45, 74, 0.6);
+            line-height: 1.1;
+            margin-bottom: 15px;
+        }
+
+        .sub-hook {
+            font-size: 1.25rem;
+            color: #ffffff;
+            font-weight: 600;
+            font-style: italic;
+            background: linear-gradient(90deg, transparent, #8b0000, transparent);
+            padding: 8px 15px;
+            display: inline-block;
+            border-radius: 4px;
+            letter-spacing: 1px;
+        }
+
+        .intro-quote {
+            font-size: 1.1rem;
+            color: #a0aec0;
+            margin-top: 15px;
+            font-weight: 300;
+        }
+
+        .section-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8rem;
+            color: #ff2d4a;
+            border-left: 5px solid #8b0000;
+            padding-left: 15px;
+            margin: 40px 0 20px 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Profile Block Layout */
+        .profile-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+            background: rgba(139, 0, 0, 0.05);
+            border: 1px solid rgba(139, 0, 0, 0.2);
+            padding: 25px;
+            border-radius: 8px;
+        }
+        @media (min-width: 768px) {
+            .profile-grid { grid-template-columns: 1.2fr 1fr; }
+        }
+
+        .profile-info {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .info-row {
+            font-size: 1.05rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding-bottom: 8px;
+        }
+
+        .info-label {
+            color: #ff2d4a;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            display: inline-block;
+            width: 110px;
+        }
+
+        .info-value {
+            color: #ffffff;
+        }
+
+        /* Beautiful Custom 1000% Gauge */
+        .gauge-container {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid #8b0000;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            margin-top: 10px;
+            box-shadow: inset 0 0 15px rgba(139, 0, 0, 0.3);
+        }
+
+        .gauge-label {
+            font-family: 'Cinzel', serif;
+            font-size: 1.1rem;
+            color: #ff2d4a;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .gauge-bar-bg {
+            background: #1a1a24;
+            height: 24px;
+            border-radius: 12px;
+            width: 100%;
+            overflow: hidden;
+            border: 1px solid #ff2d4a;
+            position: relative;
+            box-shadow: 0 0 10px rgba(255, 45, 74, 0.2);
+        }
+
+        .gauge-bar-fill {
+            background: linear-gradient(90deg, #8b0000 0%, #ff2d4a 50%, #ff6b81 100%);
+            height: 100%;
+            width: 100%;
+            box-shadow: 0 0 15px #ff2d4a;
+            animation: pulse 2s infinite alternate;
+        }
+
+        .gauge-value {
+            font-family: 'Cinzel', serif;
+            font-size: 2rem;
+            font-weight: 900;
+            color: #ffffff;
+            margin-top: 8px;
+            text-shadow: 0 0 10px #ff2d4a;
+        }
+
+        /* Grid Lists */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+        @media (min-width: 768px) {
+            .cards-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        .card {
+            background: rgba(20, 2, 2, 0.6);
+            border: 1px solid #3a0000;
+            padding: 20px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        .card:hover {
+            border-color: #ff2d4a;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 45, 74, 0.1);
+        }
+
+        .card-title {
+            color: #ff2d4a;
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-text {
+            color: #cbd5e1;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        /* Bullet styled list for privileges */
+        .privilege-list {
+            list-style: none;
+        }
+
+        .privilege-item {
+            margin-bottom: 12px;
+            padding-left: 25px;
+            position: relative;
+            font-size: 0.95rem;
+            color: #e2e8f0;
+            line-height: 1.4;
+        }
+
+        .privilege-item::before {
+            content: '✦';
+            position: absolute;
+            left: 0;
+            color: #ff2d4a;
+            font-size: 1.1rem;
+            text-shadow: 0 0 5px #ff2d4a;
+        }
+
+        /* Footer layout */
+        footer {
+            margin-top: 50px;
+            padding-top: 25px;
+            border-top: 1px dashed #8b0000;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #718096;
+            letter-spacing: 1px;
+        }
+
+        .quote-box {
+            background: #1a0202;
+            border-left: 4px solid #ff2d4a;
+            padding: 15px;
+            margin: 15px 0;
+            font-style: italic;
+            color: #f7fafc;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.8; }
+            100% { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="magazine-container">
+        <header>
+            <div class="main-title">¿Cómo ser mi amigo?</div>
+            <div class="sub-hook">“¡Ándale! El Alfa más guapo del mundo se ha cruzado en tu mirada... ¡cuidado con desmayar!”</div>
+            <p class="intro-quote">No pierdas la oportunidad de tener a un amigo tan increíble como yo. Aquí tienes los términos, condiciones y jugosos secretos para ganarte un lugar a mi lado.</p>
+        </header>
+
+        <!-- SECCIÓN 1: DATOS RELEVANTES -->
+        <h2 class="section-title">El Expediente del Alfa</h2>
+        <div class="profile-grid">
+            <div class="profile-info">
+                <div class="info-row"><span class="info-label">Nombre:</span><span class="info-value">Na-vét Gauthier | <strong>Vante</strong></span></div>
+                <div class="info-row"><span class="info-label">Casta / Edad:</span><span class="info-value">Alfa Intimidantemente Bello | 24 años</span></div>
+                <div class="info-row"><span class="info-label">Grupo / Rostro:</span><span class="info-value">BTS | Kim Taehyung</span></div>
+                <div class="info-row"><span class="info-label">Orientación:</span><span class="info-value">Pansexual</span></div>
+                <div class="info-row"><span class="info-label">Estado Civil:</span><span class="info-value">Casado con el amor absoluto de mi vida, mi Lunita, <strong>Nixxie</strong>.</span></div>
+            </div>
+            
+            <div class="gauge-container">
+                <div class="gauge-label">Nivel de Belleza</div>
+                <div class="gauge-bar-bg">
+                    <div class="gauge-bar-fill"></div>
+                </div>
+                <div class="gauge-value">1000%</div>
+            </div>
+        </div>
+
+        <div class="quote-box">
+            "Las malas lenguas dicen que soy feo, mas todos sus ojos gritan todo lo contrario. ¡Soy hermoso, lo sé! 24 años dándole brillo al mundo; mi nacimiento provocó el canto de los pájaros y el nacer de las flores."
+        </div>
+
+        <!-- SECCIÓN 2: PRIVILEGIOS EXCLUSIVOS -->
+        <h2 class="section-title">Privilegios de tu Suscripción a mi Amistad</h2>
+        <div class="card" style="margin-bottom: 25px;">
+            <ul class="privilege-list">
+                <li class="privilege-item"><strong>Presumir un amigo supremo:</strong> Podrás caminar por la calle sabiendo que tu mejor amigo es un Alfa estéticamente perfecto que detiene el tráfico.</li>
+                <li class="privilege-item"><strong>Inmunidad total en la zona:</strong> Estar cerca de quien comanda la fe (y las sombras) te garantiza que nadie se atreverá a mirarte feo.</li>
+                <li class="privilege-item"><strong>Acceso a chismes de alta alcurnia:</strong> Te enterarás de todo lo que brilla en el mundo y de lo que pasa por debajo de las aguas antes que nadie.</li>
+                <li class="privilege-item"><strong>Descuento de proveedor:</strong> Como odia los vicios pero domina el mercado, tendrás contacto directo con el distribuidor por si te entra la curiosidad.</li>
+            </ul>
+        </div>
+
+        <!-- SECCIÓN 3: SECRETOS DE CONFIANZA -->
+        <h2 class="section-title">Cosas que debes aceptar (Secretos de Confianza)</h2>
+        <div class="cards-grid">
+            <div class="card">
+                <div class="card-title"> Humor Familiar Ligero</div>
+                <p class="card-text">Crecí junto a mi madre y mis hermanos... los cuales lamentablemente pasaron a mejor vida (directamente en mis manos). ¡Ups! Un pequeño detalle familiar del que podemos reírnos de vez en cuando.</p>
+            </div>
+            <div class="card">
+                <div class="card-title"> Negocios son Negocios</div>
+                <p class="card-text">Odio profundamente las drogas, las detesto... pero las vendo. Hay que mantener el negocio a flote. Así que ya sabes, <em>por si quieres, tengo</em>.</p>
+            </div>
+            <div class="card">
+                <div class="card-title"> Propiedad Absoluta</div>
+                <p class="card-text">Soy un Alfa codiciado, pero intocable. Como siempre digo: <strong>"Mi cola le pertenece única y exclusivamente a mi cuchurrumina, Nixxie"</strong>. Ella es mi dueña total.</p>
+            </div>
+            <div class="card">
+                <div class="card-title"> Ego Justificado</div>
+                <p class="card-text">Mi sola presencia le da brillo a tu aburrida existencia. Aceptarlo es el primer paso para una amistad armoniosa y duradera.</p>
+            </div>
+        </div>
+
+        <!-- SECCIÓN 4: REQUISITOS DE SOBORNO -->
+        <h2 class="section-title">Impuestos de Amistad (Mudar de Ofrendas)</h2>
+        <p style="color: #a0aec0; margin-bottom: 15px; font-size: 0.95rem;">En caso de que quieras regalarme algo por el simple honor de ser tan excelente amigo, aquí tienes mi lista de deseos obligatoria:</p>
+        <div class="cards-grid" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));">
+            <div class="card" style="text-align: center;">
+                <div style="font-size: 2rem; margin-bottom: 5px;"></div>
+                <div class="card-title" style="justify-content: center;">Uvas Verdes</div>
+                <p class="card-text">Frescas y perfectas para alimentar mi divinidad.</p>
+            </div>
+            <div class="card" style="text-align: center;">
+                <div style="font-size: 2rem; margin-bottom: 5px;"></div>
+                <div class="card-title" style="justify-content: center;">Trajecitos para Ruth</div>
+                <p class="card-text">Ropa elegante para mi hermosa gatita negra.</p>
+            </div>
+            <div class="card" style="text-align: center;">
+                <div style="font-size: 2rem; margin-bottom: 5px;"></div>
+                <div class="card-title" style="justify-content: center;">Trajecitos para Mí</div>
+                <p class="card-text">Ropa espectacular para seguir deslumbrando al mundo.</p>
+            </div>
+        </div>
+
+        <footer>
+            MD — Todos los derechos reservados al Alfa Supremo de la Orden.
+        </footer>
+    </div>
+
+</body>
+</html>
